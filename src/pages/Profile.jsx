@@ -5,7 +5,7 @@ import { MdOutlineArticle } from "react-icons/md";
 import { MdOutlineRemoveRedEye } from "react-icons/md";
 import { Link } from "react-router-dom";
 import axiosInstance from "../axios/axiosInstance.js";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { useFormik } from "formik";
 import DialogBox from "../components/DialogBox.jsx";
 import { MdDeleteForever } from "react-icons/md";
@@ -13,12 +13,14 @@ import { FaPlus } from "react-icons/fa6";
 import { LuLoaderCircle } from "react-icons/lu";
 import { toast } from "react-toastify";
 import defaultProfileImage from "../assets/default-profile-image.png";
+import EditEduDialog from "../components/EditEduDialog.jsx";
 
 export default function Profile() {
   const [firstName, setFname] = useState(null);
   const [lastName, setLname] = useState(null);
   const [profileImage, setProfileImage] = useState(null);
   const [open, setOpen] = useState(false);
+  const [editEducationData, setEditEducationData] = useState(false);
   const [educationData, setEducationData] = useState([]);
   const [deleteLoading, setdeleteLoading] = useState(null);
 
@@ -76,7 +78,6 @@ export default function Profile() {
     }
 
   }
-
   return (
     <>
       {/* MAIN CONTENT OF PROFILE PAGE */}
@@ -249,7 +250,7 @@ export default function Profile() {
           {educationData?.map((education) => {
             const educationId = education._id; // Assuming each education entry has a unique 'id' property
             return (
-              <>
+              <Fragment key={educationId}>
                 <div className="flex flex-col gap-6 mt-4">
                   <div className="flex justify-between">
                     <div className="flex gap-3">
@@ -268,8 +269,10 @@ export default function Profile() {
                     <div className="flex gap-4">
                     {/* 1 */}
                      <button
-                      className="hover:bg-emerald-400 p-2 rounded-xl "
-                     >   
+                      className="hover:bg-emerald-400 p-2 rounded-xl " onClick={()=> 
+                       setEditEducationData(true)
+                      }
+                    >  
                       <LuPencil className="text-gray-900"/>
                      </button>
                     {/* 2 */}
@@ -284,7 +287,7 @@ export default function Profile() {
                     </div>
                   </div>
                 </div>
-              </>
+              </Fragment>
             );
           })}
           {open && (
@@ -293,6 +296,12 @@ export default function Profile() {
               onSaved={getEductionData}
             />
           )}
+          {editEducationData && (
+            <EditEduDialog
+              onClick={() => setEditEducationData(false)}
+              onSaved={getEductionData}
+            />
+          )}   
         </div>
       </div>
     </>

@@ -20,10 +20,15 @@ export default function Signup(){
       initialValues: initialState,
       onSubmit:async (values,{resetForm})=>{
       console.log(values);
+      try{
        const result = await axiosInstance.post("api/auth/signup", values);
        console.log(result);
        toast.success("Account created successfully!");
        resetForm();
+      } catch (error) {
+        console.error("Error creating account:", error);
+        toast.error("Failed to create account.");
+      }
     }
     })
     return(
