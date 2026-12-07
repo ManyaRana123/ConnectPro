@@ -41,7 +41,6 @@ export default function MyNetwork() {
                         <button
                           onClick={() => { 
                            setActiveTab("received");
-                           getReceivedRequests();
                           }
                         }
                           className="hover:bg-white hover:text-black rounded-full px-4 py-1  focus:bg-green-400 focus:text-white"

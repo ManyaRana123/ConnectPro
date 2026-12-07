@@ -15,11 +15,7 @@ const router = createBrowserRouter([
     children: [
       {
         path: "/",
-        element: (
-          <ProtectedRoute>
-            <Feed />
-          </ProtectedRoute>
-        ),
+        element: <Login />,
       },
       {
         path: "/mynetwork",
